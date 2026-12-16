@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Zen ↔ power slider, floating at the bottom of the screen.
+   Its own colours are fixed so the control stays stable while the page
+   around it changes.
+   ========================================================================== */
+
+.energy {
+  --teal: #0d6b6b;
+  --v: 0.5;                              /* thumb position 0..1, set by JS for the bubble */
+  position: fixed;
+  left: 50%;
+  bottom: clamp(0.75rem, 3vh, 1.5rem);
+  translate: -50% 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(34rem, calc(100vw - 1.5rem));
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid #e2dfd8;
+  box-shadow: 0 2px 6px rgb(15 25 30 / 0.08), 0 16px 40px rgb(15 25 30 / 0.16);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.energy__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--teal);
+  cursor: pointer;
+}
+.energy__icon svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
+.energy__icon:hover { background: #e4f1ef; }
+.energy__icon:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+
+.energy__track { position: relative; flex: 1; display: flex; align-items: center; }
+
+/* Native range input, restyled. The track runs from a pale, quiet tone
+   (zen) through teal (standard) to a vivid teal-amber (power). A notch
+   marks the standard centre. */
+#energy {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#energy::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background:
+    linear-gradient(#0d6b6b, #0d6b6b) 50% 50% / 2px 16px no-repeat,
+    linear-gradient(90deg, #dfe6e3 0%, #9cc4bd 30%, #2b8a86 50%, #087a74 72%, #e0a526 100%);
+}
+#energy::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dfe6e3 0%, #9cc4bd 30%, #2b8a86 50%, #087a74 72%, #e0a526 100%);
+}
+#energy::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--teal);
+  box-shadow: 0 2px 8px rgb(13 107 107 / 0.4);
+  transition: transform 0.15s ease;
+}
+#energy::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--teal);
+  box-shadow: 0 2px 8px rgb(13 107 107 / 0.4);
+}
+#energy:active::-webkit-slider-thumb { transform: scale(1.15); }
+#energy:focus-visible { outline: none; }
+#energy:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--teal); outline-offset: 3px; }
+#energy:focus-visible::-moz-range-thumb { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* Level name floating above the thumb */
+.energy__bubble {
+  position: absolute;
+  bottom: calc(100% + 0.35rem);
+  left: calc(13px + var(--v) * (100% - 26px));
+  translate: -50% 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.energy:hover .energy__bubble,
+.energy.is-active .energy__bubble,
+#energy:focus-visible + .energy__bubble { opacity: 1; }

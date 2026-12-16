@@ -1,0 +1,79 @@
+/* ==========================================================================
+   v6: per-section detail controls.
+   Each section carries its own --e (-1 … 1) and data-level (-2 … 2);
+   base.css recomputes colours, type and spacing from it.
+   ========================================================================== */
+
+body { padding-bottom: 0; }
+
+.section {
+  /* base.css set these on <body> from the page's values; a section repaints
+     them from its own level. */
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--body-size);
+  font-weight: var(--body-weight);
+  line-height: var(--leading);
+  transition: --e 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Heading and its two icons ---------------------------------------------- */
+.head-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.5em;
+}
+.head-row h2 { margin: 0; }
+[data-level="-2"] .head-row,
+[data-level="-1"] .head-row { justify-content: center; }
+
+.tune {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  border: 1px solid #e2dfd8;
+}
+.tune__btn {
+  --teal: #0d6b6b;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--teal);
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.2s ease, transform 0.2s ease;
+}
+.tune__btn svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+.tune__btn:hover:not(:disabled) { background: #e4f1ef; transform: scale(1.08); }
+.tune__btn:active:not(:disabled) { transform: scale(0.92); }
+.tune__btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+.tune__btn:disabled { color: #c3c8c7; cursor: not-allowed; }
+
+/* A little jiggle on the bolt when it fires. */
+.tune__btn--more.is-firing svg { animation: zap 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes zap {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.35) rotate(-12deg); }
+  70% { transform: scale(0.95) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Sprouting elements grow from their base, like a mushroom. */
+.is-sprouting { transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section { transition: none; }
+  .tune__btn--more.is-firing svg { animation: none; }
+}
+
+/* At zen the FAQ list centres under its centred heading, as it does at Simple. */
+[data-level="-2"] .faq__list { margin-inline: auto; }

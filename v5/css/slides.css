@@ -1,0 +1,211 @@
+/* ==========================================================================
+   v5: the page as a row of slides.
+   base.css (v4's Standard design) styles the content; this file turns the
+   vertical page into a fixed stage. slides.js moves each section with
+   transform, so nothing here animates position on its own.
+   ========================================================================== */
+
+:root {
+  --header-h: 4.25rem;
+  --pager-h: 6.25rem;
+}
+
+html, body { height: 100%; overflow: hidden; }
+body { padding: 0; overscroll-behavior: none; }
+
+.site-header { position: fixed; inset: 0 0 auto; }
+
+/* Stage and slides ----------------------------------------------------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage > .section {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: safe center;
+  padding: calc(var(--header-h) + 1.5rem) clamp(1.25rem, 5vw, 4rem) calc(var(--pager-h) + 1rem);
+  border: 0;
+  background: var(--bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.stage > .section.is-away { visibility: hidden; }
+
+/* Reduced motion: slides don't travel. The current one crossfades in. */
+.is-reduced .stage > .section {
+  transform: none !important;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  opacity: 0;
+  visibility: hidden;
+}
+.is-reduced .stage > .section.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease;
+}
+
+/* A slide has one screen to work with, so heads and plans sit tighter
+   than on the scrolling page. */
+.stage .section__head { margin-bottom: 1.75rem; }
+.stage .section__intro { max-width: 75ch; margin-bottom: 0; }
+.stage .plan { padding: 1.4em 1.5em; }
+.stage .plan__price { margin-bottom: 0.5em; }
+.stage .plan__list { margin-bottom: 1.1em; }
+.stage .plan__list li { margin-bottom: 0.2em; }
+
+.faq .site-footer { width: 100%; max-width: 72rem; margin: 3rem auto 0; padding: 1.5rem 0 0; border: 0; }
+.faq .site-footer p { margin: 0 auto; text-align: center; }
+.nav a[aria-current="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.35em; }
+
+/* Pager ---------------------------------------------------------------- */
+.pager {
+  --teal: #0d6b6b;
+  --v: 0;                               /* 0..1, the thumb position */
+  position: fixed;
+  left: 50%;
+  bottom: clamp(0.75rem, 2.5vh, 1.25rem);
+  translate: -50% 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(46rem, calc(100vw - 1.5rem));
+  padding: 0.5rem 0.75rem 0.4rem;
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid #e2dfd8;
+  box-shadow: 0 2px 6px rgb(15 25 30 / 0.08), 0 16px 40px rgb(15 25 30 / 0.16);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.pager__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--teal);
+  cursor: pointer;
+}
+.pager__arrow svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pager__arrow:hover:not(:disabled) { background: #e4f1ef; }
+.pager__arrow:disabled { color: #a9b3b1; cursor: default; }
+.pager__arrow:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+
+.pager__track { position: relative; flex: 1; min-width: 0; }
+
+#pager {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+/* Filled up to the thumb, pale after it. */
+#pager::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal) calc(11px + var(--v) * (100% - 22px)), #dfe6e3 0);
+}
+#pager::-moz-range-track { height: 6px; border-radius: 999px; background: #dfe6e3; }
+#pager::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--teal); }
+#pager::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--teal);
+  box-shadow: 0 2px 8px rgb(13 107 107 / 0.4);
+  transition: transform 0.15s ease;
+}
+#pager::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--teal);
+}
+#pager:active::-webkit-slider-thumb { transform: scale(1.15); }
+#pager:focus-visible { outline: none; }
+#pager:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--teal); outline-offset: 3px; }
+#pager:focus-visible::-moz-range-thumb { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* Section names, each centred under its stop on the track. */
+.pager__stops {
+  position: relative;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pager__stops li {
+  position: absolute;
+  top: 0;
+  left: calc(11px + var(--at) * (100% - 22px));
+  translate: -50% 0;
+}
+.pager__stops button {
+  padding: 0.15rem 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #5a606a;                       /* 6.3:1 on white */
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pager__stops button:hover { color: var(--teal); }
+.pager__stops button[aria-current="true"] { color: var(--teal); font-weight: 700; }
+.pager__stops button:focus-visible { outline: 2px solid var(--teal); }
+
+@media (max-width: 640px) {
+  /* Too narrow for six names: show dots, keep the current name. */
+  .pager__stops button { font-size: 0; padding: 0.4rem; }
+  .pager__stops button::before { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+}
+
+/* Reduced-motion toggle ------------------------------------------------- */
+.motion-toggle {
+  position: fixed;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2.5vh, 1.25rem);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  border: 1px solid #e2dfd8;
+  box-shadow: 0 2px 6px rgb(15 25 30 / 0.08);
+  font: 500 0.8rem/1.2 "Inter", system-ui, sans-serif;
+  color: #2b2f36;
+  cursor: pointer;
+  user-select: none;
+}
+.motion-toggle input { width: 1rem; height: 1rem; margin: 0; accent-color: #0d6b6b; cursor: pointer; }
+.motion-toggle:has(:focus-visible) { outline: 3px solid #0d6b6b; outline-offset: 2px; }
+
+/* When the pager and toggle would collide, lift the toggle above the pager. */
+@media (max-width: 1240px) {
+  .motion-toggle { bottom: calc(var(--pager-h) - 0.25rem); }
+  :root { --pager-h: 8.5rem; }
+}

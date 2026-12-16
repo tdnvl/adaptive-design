@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Focus profile: PRODUCT ("How Tidewater works")
+   Features and setup move up and get room to breathe; customer stories stay
+   as social proof; pricing and FAQ recede to the bottom.
+   ========================================================================== */
+
+[data-focus="product"] .page > .hero     { order: 0; }
+[data-focus="product"] .page > .how      { order: 1; }
+[data-focus="product"] .page > .features { order: 2; }
+[data-focus="product"] .page > .stories  { order: 3; }
+[data-focus="product"] .page > .pricing  { order: 4; }
+[data-focus="product"] .page > .faq      { order: 5; }
+
+[data-focus="product"] .hero { --section-pad: 3rem; }
+[data-focus="product"] .hero h1 { font-size: clamp(2rem, 4vw, 3rem); }
+
+/* Steps become a big vertical walkthrough */
+[data-focus="product"] .how {
+  --section-size: 1.125rem;
+  --h2-size: clamp(2.5rem, 5vw, 3.5rem);
+  background: var(--accent-soft);
+  border-top: 0;
+}
+[data-focus="product"] .steps { grid-template-columns: 1fr; gap: 2.5rem; max-width: 46rem; }
+[data-focus="product"] .steps li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25em; }
+[data-focus="product"] .steps li::before { grid-row: span 2; width: 2.75em; height: 2.75em; margin: 0; font-size: 1.1em; }
+[data-focus="product"] .steps h3 { --h3-size: 1.5em; margin-bottom: 0.25em; }
+
+/* Features get a two-column, larger layout */
+[data-focus="product"] .features { --section-size: 1.0625rem; }
+[data-focus="product"] .card-grid { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+[data-focus="product"] .card { padding: 2em; }
+
+/* Pricing and FAQ recede (same AA-safe treatment as the pricing profile) */
+[data-focus="product"] .page > :is(.pricing, .faq) {
+  --section-size: 0.9375rem;
+  --section-pad: 2.5rem;
+  --h2-size: 1.5rem;
+  --ink: var(--ink-dim);
+  --ink-soft: var(--ink-dim);
+}
+[data-focus="product"] .pricing .price { font-size: 1.75em; }
+[data-focus="product"] .pricing .plan { padding: 1.25em; box-shadow: none; }

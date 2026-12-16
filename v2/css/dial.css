@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Focus dial: floating four-quadrant control with a draggable dot.
+   ========================================================================== */
+
+.dial {
+  --pad: 200px;
+  --dot: 30px;
+  position: fixed;
+  right: clamp(0.75rem, 3vw, 2rem);
+  bottom: clamp(0.75rem, 3vw, 2rem);
+  z-index: 50;
+  width: calc(var(--pad) + 2rem);
+  padding: 0.85rem 1rem 0.9rem;
+  border-radius: 24px;
+  background: color-mix(in srgb, #ffffff 94%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgb(15 25 30 / 0.08), 0 18px 48px rgb(15 25 30 / 0.18);
+  font-family: var(--font-body);
+  color: var(--ink-strong);
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-width: 600px) {
+  .dial { --pad: 160px; --dot: 28px; }
+}
+
+.dial__title { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 700; text-align: center; }
+.dial__hint  { margin: 0.6rem 0 0; font-size: 0.75rem; line-height: 1.35; color: var(--ink-soft-base); text-align: center; }
+
+.dial__pad {
+  position: relative;
+  width: var(--pad);
+  height: var(--pad);
+  margin: 0 auto;
+}
+.dial__face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dial__ring { fill: #fbfaf7; stroke: var(--line); stroke-width: 1.5; }
+.dial__wedge { fill: var(--accent); fill-opacity: 0; }
+.dial__axis { stroke: var(--line); stroke-width: 1.5; }
+.dial__home { fill: none; stroke: #c9c5bc; stroke-width: 1.5; stroke-dasharray: 3 3; }
+
+/* Quadrant labels are buttons: clicking one sends the dot to that quadrant
+   (also the keyboard / motor-friendly way to use the dial). */
+.dial__label {
+  position: absolute;
+  left: calc(50% + var(--lx) * var(--pad) * 0.25);
+  top: calc(50% + var(--ly) * var(--pad) * 0.25);
+  translate: -50% -50%;
+  max-width: calc(var(--pad) * 0.4);
+  padding: 0.2em 0.35em;
+  font: 600 0.72rem/1.15 var(--font-body);
+  text-align: center;
+  color: var(--ink-soft-base);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dial__label:hover { color: var(--accent); }
+.dial__label.is-active { color: var(--ink-strong); }
+
+.dial__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dot);
+  height: var(--dot);
+  margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgb(13 107 107 / 0.45);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+.dial__dot:hover { box-shadow: 0 0 0 6px rgb(13 107 107 / 0.15), 0 2px 8px rgb(13 107 107 / 0.45); }
+.dial__dot.is-dragging { cursor: grabbing; box-shadow: 0 0 0 10px rgb(13 107 107 / 0.18), 0 4px 14px rgb(13 107 107 / 0.5); }
+.dial__dot:focus-visible { outline: 3px solid var(--ink-strong); outline-offset: 3px; }

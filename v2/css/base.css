@@ -1,0 +1,219 @@
+/* ==========================================================================
+   v2 base theme. Same design as v1, but every section scales continuously
+   from two numbers the focus dial writes onto it:
+     --grow   0..1  how much this section is emphasised
+     --shrink 0..1  how much it steps back
+   Size, spacing, text colour and background all derive from those.
+   Everything that a profile may change is a custom property, so profiles
+   mostly re-assign variables instead of rewriting rules.
+   ========================================================================== */
+
+:root {
+  /* Type */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --root-size: 100%;
+  --leading: 1.6;
+  --tracking: normal;
+  --word-spacing: normal;
+  --measure: 66ch;
+
+  /* Colour. Contrast ratios are against --bg (#fdfcfa). */
+  --bg: #fdfcfa;
+  --surface: #ffffff;
+  --ink-strong: #1b1d21;     /* 16.4:1 */
+  --ink-soft-base: #4a4f57;  /*  8.0:1 */
+  --ink: var(--ink-strong);
+  --ink-soft: var(--ink-soft-base);
+  --ink-dim: #686d76;    /*  5.1:1  still AA for body text */
+  --accent: #0d6b6b;     /*  6.2:1 */
+  --accent-ink: #ffffff;
+  --accent-soft: #e4f1ef;
+  --line: #e4e1da;
+
+  /* Per-section knobs that focus profiles turn up or down */
+  --section-size: 1rem;
+  --section-pad: clamp(3.5rem, 8vw, 6rem);
+  --h2-size: clamp(2rem, 4vw, 2.75rem);
+  --h3-size: 1.2em;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(20 20 30 / 0.05), 0 8px 24px rgb(20 20 30 / 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: var(--root-size);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: var(--leading);
+  letter-spacing: var(--tracking);
+  word-spacing: var(--word-spacing);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h2 { font-size: calc(var(--h2-size) * var(--scale, 1)); }
+h3 { font-size: var(--h3-size); }
+p  { margin: 0 0 1em; max-width: var(--measure); }
+a  { color: var(--accent); }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link { position: absolute; left: -999px; top: 1rem; z-index: 100; }
+.skip-link:focus { left: 1rem; background: var(--surface); padding: 0.5rem 1rem; }
+
+/* Buttons --------------------------------------------------------------- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5em; padding: 0.75em 1.25em;
+  font: inherit; font-weight: 600; line-height: 1.2;
+  color: var(--accent-ink); background: var(--accent);
+  border: 2px solid var(--accent); border-radius: 999px;
+  text-decoration: none; cursor: pointer;
+}
+.button:hover { background: #0a5656; border-color: #0a5656; }
+.button--ghost { background: transparent; color: var(--accent); }
+.button--ghost:hover { background: var(--accent-soft); }
+.button--quiet {
+  background: transparent; color: var(--ink-soft); border-color: var(--line);
+  font-size: 0.9rem; padding: 0.5em 1em;
+}
+.button--quiet:hover { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
+.link-button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+/* Header ---------------------------------------------------------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0.85rem clamp(1rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
+.site-header nav { display: flex; gap: 1.5rem; margin-right: auto; }
+.site-header nav a { color: var(--ink-soft); text-decoration: none; font-weight: 500; }
+.site-header nav a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 760px) { .site-header nav { display: none; } .site-header .button--quiet { margin-left: auto; } }
+
+/* No re-ordering in v2: DOM, visual, keyboard and screen-reader order stay identical. */
+.section {
+  --grow: 0;
+  --shrink: 0;
+  /* Focused section grows up to 1.4x; the others shrink down to 0.8x. */
+  --scale: calc(1 + 0.4 * var(--grow) - 0.2 * var(--shrink));
+
+  /* Text fades from full ink toward --ink-dim, which is 5.1:1 on the page
+     background, so even a fully "shrunk" section passes WCAG AA (4.5:1). */
+  --ink: color-mix(in srgb, var(--ink-dim) calc(var(--shrink) * 100%), var(--ink-strong));
+  --ink-soft: color-mix(in srgb, var(--ink-dim) calc(var(--shrink) * 100%), var(--ink-soft-base));
+
+  font-size: calc(var(--section-size) * var(--scale));
+  color: var(--ink);
+  padding: calc(var(--section-pad) * (1 + 0.3 * var(--grow) - 0.45 * var(--shrink))) clamp(1rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--accent-soft) calc(var(--grow) * 100%), transparent);
+  border-top: 1px solid var(--line);
+}
+.inner { max-width: 72rem; margin: 0 auto; }
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8em; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.section__intro { color: var(--ink-soft); font-size: 1.1em; }
+
+/* Hero ------------------------------------------------------------------ */
+.hero { border-top: 0; }
+.hero__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+@media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } }
+.hero h1 { font-size: calc(clamp(2.5rem, 6vw, 4.25rem) * var(--scale)); letter-spacing: -0.02em; }
+.lede { font-size: 1.25em; color: var(--ink-soft); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+.board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+  padding: 1rem; border-radius: 20px;
+  background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.board__col { display: flex; flex-direction: column; gap: 0.5rem; background: var(--bg); border-radius: 10px; padding: 0.6rem; }
+.board__label { font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); }
+.board i { display: block; height: 2.2rem; border-radius: 6px; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.board i.tall { height: 3.6rem; }
+.board__col:nth-child(2) i { background: #fdf0d8; border-color: #b7791f; }
+.board__col:nth-child(3) i { background: #eef0f2; border-color: #8a929c; }
+
+/* Features -------------------------------------------------------------- */
+.card-grid { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5em; }
+.card p { color: var(--ink-soft); margin: 0; }
+
+/* How it works ---------------------------------------------------------- */
+.steps { list-style: none; padding: 0; margin: 2.5em 0 0; display: grid; gap: 2em; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 2.25em; height: 2.25em; margin-bottom: 1em;
+  border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700;
+}
+.steps p { color: var(--ink-soft); }
+
+/* Pricing --------------------------------------------------------------- */
+.plans { list-style: none; padding: 0; margin: 2.5em 0 0; display: grid; gap: 1.25em; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); align-items: start; }
+.plan {
+  position: relative; display: flex; flex-direction: column; gap: 0.25em;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.75em;
+}
+.plan--featured { border: 2px solid var(--accent); box-shadow: var(--shadow); }
+.plan__badge {
+  position: absolute; top: -0.8em; left: 1.5em; margin: 0;
+  padding: 0.15em 0.75em; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-size: 0.8em; font-weight: 600;
+}
+.plan__name { margin: 0; }
+.plan__price { margin: 0.25em 0 0.75em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4em; }
+.price { font-family: var(--font-display); font-size: 2.5em; font-weight: 700; line-height: 1; }
+.per { color: var(--ink-soft); font-size: 0.95em; }
+.plan__list { margin: 0 0 1.5em; padding-left: 1.2em; color: var(--ink-soft); }
+.plan__list li { margin-bottom: 0.35em; }
+.plan .button { margin-top: auto; }
+
+/* Stories --------------------------------------------------------------- */
+.quotes { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18em, 1fr)); margin-top: 2.5em; }
+.quote { margin: 0; padding: 1.75em; background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+.quote blockquote { margin: 0; font-size: 1.15em; }
+.quote figcaption { color: var(--ink-soft); font-size: 0.9em; }
+
+/* FAQ ------------------------------------------------------------------- */
+.faq__list { margin-top: 2em; max-width: 48em; }
+.faq details { border-bottom: 1px solid var(--line); padding: 1em 0; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { margin: 0.75em 0 0; color: var(--ink-soft); }
+
+/* Footer ---------------------------------------------------------------- */
+.site-footer { padding: 3rem clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

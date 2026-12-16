@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Focus profile: PRICING
+   Visitor said "Pricing and plans". Pricing jumps up under a compact hero,
+   gets bigger type and more room; the pricing FAQ follows it. Everything
+   else steps back: smaller type, tighter spacing, softer (still AA) ink.
+   ========================================================================== */
+
+/* 1. Re-order (no DOM changes: CSS `order` on the .page flex column) */
+[data-focus="pricing"] .page > .hero    { order: 0; }
+[data-focus="pricing"] .page > .pricing { order: 1; }
+[data-focus="pricing"] .page > .faq     { order: 2; }
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) { order: 3; }
+
+/* 2. Compact hero: still says what this is, then gets out of the way */
+[data-focus="pricing"] .hero { --section-pad: 2.5rem; }
+[data-focus="pricing"] .hero__grid { grid-template-columns: 1fr; }
+[data-focus="pricing"] .hero h1 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+[data-focus="pricing"] .hero .lede { font-size: 1.05em; }
+[data-focus="pricing"] .hero__art,
+[data-focus="pricing"] .hero__actions { display: none; }
+
+/* 3. Pricing, amplified */
+[data-focus="pricing"] .pricing {
+  --section-size: 1.125rem;
+  --h2-size: clamp(2.5rem, 5vw, 3.75rem);
+  background: var(--accent-soft);
+  border-top: 0;
+}
+[data-focus="pricing"] .plans { gap: 1.5rem; }
+[data-focus="pricing"] .plan { padding: 2.25em; }
+[data-focus="pricing"] .price { font-size: clamp(3.25rem, 6vw, 4.5rem); }
+[data-focus="pricing"] .plan__list { color: var(--ink); }
+[data-focus="pricing"] .plan--featured { transform: scale(1.03); }
+
+/* 4. Everything else recedes: smaller, tighter, softer.
+   --ink-dim (#686d76) is 5.1:1 on the page background, so text stays above
+   the WCAG AA minimum of 4.5:1. */
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) {
+  --section-size: 0.9375rem;
+  --section-pad: 2.5rem;
+  --h2-size: 1.5rem;
+  --h3-size: 1.05em;
+  --ink: var(--ink-dim);
+  --ink-soft: var(--ink-dim);
+}
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) .card-grid,
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) .steps,
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) .quotes { margin-top: 1.25rem; }
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) .card,
+[data-focus="pricing"] .page > :not(.hero, .pricing, .faq) .quote { padding: 1.1em; background: transparent; }

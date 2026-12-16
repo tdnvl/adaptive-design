@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidewater — Calm planning for small teams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300..800&display=swap">
+
+  <!-- v4's design and copy, but every section with an h2 keeps its own
+       level (-2 zen … 0 standard … 2 full power), set by its own icons. -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tune.css">
+  <script src="js/copy.js" defer></script>
+  <script src="js/tune.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Tidewater</a>
+    <nav aria-label="Primary" class="nav">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button button--small" href="#pricing">Start free</a>
+    <a class="all-versions" href="../">All versions</a>
+  </header>
+
+  <main id="main">
+
+    <section class="section hero" id="top" aria-labelledby="hero-title">
+      <div class="inner hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Project planning for teams of 2–50</p>
+          <h1 id="hero-title">Plan the week, not the meeting about the week.</h1>
+          <p class="lede">Tidewater turns scattered to-dos into one calm, shared plan. See who’s doing what, spot what’s stuck, and get back to the actual work.</p>
+          <div class="row hero__actions">
+            <a class="button" href="#pricing">See plans and pricing</a>
+            <a class="button button--ghost" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="board">
+            <div class="board__col"><span class="board__label">This week</span><i></i><i></i><i class="tall"></i></div>
+            <div class="board__col"><span class="board__label">In progress</span><i class="tall"></i><i></i></div>
+            <div class="board__col"><span class="board__label">Done</span><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow" data-copy="features.eyebrow">Features</p>
+          <div class="head-row">
+            <h2 id="features-title" data-copy="features.title">Everything a small team needs. Nothing it doesn’t.</h2>
+            <div class="tune" role="group" aria-label="Detail level for this section">
+              <button type="button" class="tune__btn tune__btn--more" data-dir="1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.6 2 5.5 18.2h8.6L11.8 30 26.5 12.4h-8.9L18.6 2Z"/></svg><span class="visually-hidden">Expand this section</span></button>
+              <button type="button" class="tune__btn tune__btn--less" data-dir="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="27" rx="10" ry="3.8"/><ellipse cx="15.2" cy="18.6" rx="7.4" ry="3.4"/><ellipse cx="16.6" cy="11" rx="5.4" ry="3.1"/><ellipse cx="15.8" cy="4.1" rx="3.4" ry="2.7"/></svg><span class="visually-hidden">Simplify this section</span></button>
+            </div>
+          </div>
+        </header>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <p class="tag is-off" data-copy="f1.tag"></p>
+            <h3 data-copy="f1.title">One shared plan</h3>
+            <p data-copy="f1.body">Every project, task and deadline in a single weekly view, so nobody has to ask “where are we on this?”</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14l1.5-2Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+            <p class="tag is-off" data-copy="f2.tag"></p>
+            <h3 data-copy="f2.title">Gentle nudges</h3>
+            <p data-copy="f2.body">Tidewater notices work that has stalled and quietly flags it before it becomes a fire drill.</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 8h14"/><path d="M5 8l-2.5 5.5a2.5 2.5 0 0 0 5 0L5 8ZM19 8l-2.5 5.5a2.5 2.5 0 0 0 5 0L19 8Z"/></svg>
+            <p class="tag is-off" data-copy="f3.tag"></p>
+            <h3 data-copy="f3.title">Workload at a glance</h3>
+            <p data-copy="f3.body">See who’s overloaded and who has room, then rebalance by dragging a task from one person to another.</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+            <p class="tag is-off" data-copy="f4.tag"></p>
+            <h3 data-copy="f4.title">Works with your tools</h3>
+            <p data-copy="f4.body">Connects to Slack, Google Calendar, GitHub and 40+ other apps. Two-way sync, no copy-pasting.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow" data-copy="how.eyebrow">How it works</p>
+          <div class="head-row">
+            <h2 id="how-title" data-copy="how.title">Up and running before your coffee cools.</h2>
+            <div class="tune" role="group" aria-label="Detail level for this section">
+              <button type="button" class="tune__btn tune__btn--more" data-dir="1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.6 2 5.5 18.2h8.6L11.8 30 26.5 12.4h-8.9L18.6 2Z"/></svg><span class="visually-hidden">Expand this section</span></button>
+              <button type="button" class="tune__btn tune__btn--less" data-dir="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="27" rx="10" ry="3.8"/><ellipse cx="15.2" cy="18.6" rx="7.4" ry="3.4"/><ellipse cx="16.6" cy="11" rx="5.4" ry="3.1"/><ellipse cx="15.8" cy="4.1" rx="3.4" ry="2.7"/></svg><span class="visually-hidden">Simplify this section</span></button>
+            </div>
+          </div>
+        </header>
+        <ol class="steps">
+          <li>
+            <h3 data-copy="s1.title">Import what you have</h3>
+            <p data-copy="s1.body">Pull in tasks from spreadsheets, Trello, Asana or plain lists. Tidewater sorts them by week and owner.</p>
+          </li>
+          <li>
+            <h3 data-copy="s2.title">Plan on Monday</h3>
+            <p data-copy="s2.body">A 15-minute guided check-in sets the week’s priorities. Everyone sees the same plan.</p>
+          </li>
+          <li>
+            <h3 data-copy="s3.title">Work the rest of the week</h3>
+            <p data-copy="s3.body">Updates happen where you already work. Friday’s summary writes itself.</p>
+          </li>
+        </ol>
+        <p class="callout is-off" data-copy="how.callout"></p>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow" data-copy="pricing.eyebrow">Pricing</p>
+          <div class="head-row">
+            <h2 id="pricing-title" data-copy="pricing.title">Simple pricing that grows with you.</h2>
+            <div class="tune" role="group" aria-label="Detail level for this section">
+              <button type="button" class="tune__btn tune__btn--more" data-dir="1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.6 2 5.5 18.2h8.6L11.8 30 26.5 12.4h-8.9L18.6 2Z"/></svg><span class="visually-hidden">Expand this section</span></button>
+              <button type="button" class="tune__btn tune__btn--less" data-dir="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="27" rx="10" ry="3.8"/><ellipse cx="15.2" cy="18.6" rx="7.4" ry="3.4"/><ellipse cx="16.6" cy="11" rx="5.4" ry="3.1"/><ellipse cx="15.8" cy="4.1" rx="3.4" ry="2.7"/></svg><span class="visually-hidden">Simplify this section</span></button>
+            </div>
+          </div>
+          <p class="section__intro" data-copy="pricing.intro">Every plan includes unlimited projects. Pay monthly or save 20% yearly. Cancel any time.</p>
+        </header>
+        <ul class="plans" role="list">
+          <li class="plan">
+            <h3 class="plan__name">Starter</h3>
+            <p class="plan__price"><span class="price">$0</span> <span class="per" data-copy="p1.per">free for up to 3 people</span></p>
+            <ul class="plan__list" data-copy="p1.list">
+              <li>Weekly plan and task board</li><li>3 integrations</li><li>30 days of history</li>
+            </ul>
+            <a class="button button--ghost" href="#" data-copy="p1.cta">Start free</a>
+          </li>
+          <li class="plan plan--featured">
+            <p class="plan__badge" data-copy="p2.badge">Most popular</p>
+            <h3 class="plan__name">Team</h3>
+            <p class="plan__price"><span class="price">$12</span> <span class="per" data-copy="p2.per">per person / month</span></p>
+            <ul class="plan__list" data-copy="p2.list">
+              <li>Everything in Starter</li><li>Workload view and nudges</li><li>Unlimited integrations</li><li>Unlimited history</li>
+            </ul>
+            <a class="button" href="#" data-copy="p2.cta">Try Team free for 14 days</a>
+          </li>
+          <li class="plan">
+            <h3 class="plan__name">Business</h3>
+            <p class="plan__price"><span class="price">$24</span> <span class="per" data-copy="p3.per">per person / month</span></p>
+            <ul class="plan__list" data-copy="p3.list">
+              <li>Everything in Team</li><li>SSO and audit log</li><li>Priority support</li><li>Dedicated onboarding</li>
+            </ul>
+            <a class="button button--ghost" href="#" data-copy="p3.cta">Talk to us</a>
+          </li>
+        </ul>
+        <p class="callout is-off" data-copy="pricing.callout"></p>
+      </div>
+    </section>
+
+    <section class="section stories" id="stories" aria-labelledby="stories-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow" data-copy="stories.eyebrow">Customer stories</p>
+          <div class="head-row">
+            <h2 id="stories-title" data-copy="stories.title">Teams that stopped drowning in status updates.</h2>
+            <div class="tune" role="group" aria-label="Detail level for this section">
+              <button type="button" class="tune__btn tune__btn--more" data-dir="1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.6 2 5.5 18.2h8.6L11.8 30 26.5 12.4h-8.9L18.6 2Z"/></svg><span class="visually-hidden">Expand this section</span></button>
+              <button type="button" class="tune__btn tune__btn--less" data-dir="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="27" rx="10" ry="3.8"/><ellipse cx="15.2" cy="18.6" rx="7.4" ry="3.4"/><ellipse cx="16.6" cy="11" rx="5.4" ry="3.1"/><ellipse cx="15.8" cy="4.1" rx="3.4" ry="2.7"/></svg><span class="visually-hidden">Simplify this section</span></button>
+            </div>
+          </div>
+        </header>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote><p data-copy="q1.text">We cut our Monday meeting from an hour to fifteen minutes. Nobody misses the old one.</p></blockquote>
+            <figcaption data-copy="q1.who">Priya N., Operations lead at a 12-person design studio</figcaption>
+          </figure>
+          <figure class="quote" data-min="-1">
+            <blockquote><p data-copy="q2.text">The workload view showed us we’d been piling everything on two people. That alone paid for it.</p></blockquote>
+            <figcaption data-copy="q2.who">Marcus O., Founder of a 25-person agency</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow" data-copy="faq.eyebrow">FAQ</p>
+          <div class="head-row">
+            <h2 id="faq-title" data-copy="faq.title">Questions, answered.</h2>
+            <div class="tune" role="group" aria-label="Detail level for this section">
+              <button type="button" class="tune__btn tune__btn--more" data-dir="1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.6 2 5.5 18.2h8.6L11.8 30 26.5 12.4h-8.9L18.6 2Z"/></svg><span class="visually-hidden">Expand this section</span></button>
+              <button type="button" class="tune__btn tune__btn--less" data-dir="-1"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="27" rx="10" ry="3.8"/><ellipse cx="15.2" cy="18.6" rx="7.4" ry="3.4"/><ellipse cx="16.6" cy="11" rx="5.4" ry="3.1"/><ellipse cx="15.8" cy="4.1" rx="3.4" ry="2.7"/></svg><span class="visually-hidden">Simplify this section</span></button>
+            </div>
+          </div>
+        </header>
+        <div class="faq__list">
+          <details><summary data-copy="faq1.q">Is there really a free plan?</summary><p data-copy="faq1.a">Yes. Starter is free forever for up to 3 people. No credit card needed.</p></details>
+          <details data-min="-1"><summary data-copy="faq2.q">Can I switch plans later?</summary><p data-copy="faq2.a">Any time. Upgrades take effect immediately and we prorate the difference. Downgrades apply at your next billing date.</p></details>
+          <details data-min="0"><summary data-copy="faq3.q">Do you offer discounts for nonprofits?</summary><p data-copy="faq3.a">Registered nonprofits and schools get 50% off Team and Business. Just ask.</p></details>
+          <details data-min="0"><summary data-copy="faq4.q">Where is my data stored?</summary><p data-copy="faq4.a">In the EU or US, your choice, encrypted at rest and in transit.</p></details>
+          <details class="is-off" data-min="2"><summary data-copy="faq5.q"></summary><p data-copy="faq5.a"></p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner"><p data-copy="footer.text">Tidewater is a fictional product for this adaptive design prototype.</p></div>
+  </footer>
+
+  <p class="visually-hidden" id="tune-status" role="status"></p>
+</body>
+</html>

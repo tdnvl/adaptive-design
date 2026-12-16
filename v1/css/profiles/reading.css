@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Reading profiles. These stack: data-reading="dyslexia large" applies both.
+   They are independent of the focus profile, so any combination works.
+   ========================================================================== */
+
+/* --- Dyslexia-friendly -------------------------------------------------
+   Lexend was designed to reduce visual stress while reading. What helps most
+   in the research is spacing, so we also widen letter and word spacing, add
+   line height, shorten the line length, drop italics and all-caps, and move
+   to an off-white background with off-black text (less glare).
+   Swap the font for OpenDyslexic or Atkinson Hyperlegible to compare. */
+[data-reading~="dyslexia"] {
+  --font-body: "Lexend", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-display: "Lexend", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --leading: 1.8;
+  --tracking: 0.035em;
+  --word-spacing: 0.16em;
+  --measure: 60ch;
+  --bg: #faf6ea;         /* soft cream */
+  --surface: #fffdf6;
+  --ink: #24262b;        /* 14.0:1 on cream */
+  --ink-soft: #464a52;   /*  8.0:1 */
+  --ink-dim: #656a73;    /*  5.0:1, still AA */
+}
+[data-reading~="dyslexia"] :is(h1, h2, h3) { font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+[data-reading~="dyslexia"] .hero h1 { letter-spacing: 0; }
+[data-reading~="dyslexia"] :is(em, i, cite) { font-style: normal; font-weight: 600; }
+[data-reading~="dyslexia"] .eyebrow { text-transform: none; letter-spacing: 0.02em; font-size: 0.95em; }
+[data-reading~="dyslexia"] :is(p, li, summary) { text-align: left; hyphens: none; }
+[data-reading~="dyslexia"] p { margin-bottom: 1.25em; }
+[data-reading~="dyslexia"] a:not(.button, .brand) { text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+/* --- Larger text ------------------------------------------------------ */
+[data-reading~="large"] { --root-size: 125%; }
+
+/* --- Less motion ------------------------------------------------------ */
+[data-reading~="calm"] { scroll-behavior: auto; }
+[data-reading~="calm"] *,
+[data-reading~="calm"] *::before,
+[data-reading~="calm"] *::after {
+  animation: none !important;
+  transition: none !important;
+}

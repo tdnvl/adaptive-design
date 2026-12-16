@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidewater — Calm planning for small teams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300..800&display=swap">
+
+  <!-- v4's Standard design (base.css at --e: 0), laid out as horizontal slides. -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/slides.css">
+  <script src="js/slides.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Tidewater</a>
+    <nav aria-label="Primary" class="nav">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button button--small" href="#pricing">Start free</a>
+    <a class="all-versions" href="../">All versions</a>
+  </header>
+
+  <main id="main" class="stage">
+
+    <section class="section hero" id="top" data-label="Home" aria-labelledby="hero-title">
+      <div class="inner hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Project planning for teams of 2–50</p>
+          <h1 id="hero-title">Plan the week, not the meeting about the week.</h1>
+          <p class="lede">Tidewater turns scattered to-dos into one calm, shared plan. See who’s doing what, spot what’s stuck, and get back to the actual work.</p>
+          <div class="row hero__actions">
+            <a class="button" href="#pricing">See plans and pricing</a>
+            <a class="button button--ghost" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="board">
+            <div class="board__col"><span class="board__label">This week</span><i></i><i></i><i class="tall"></i></div>
+            <div class="board__col"><span class="board__label">In progress</span><i class="tall"></i><i></i></div>
+            <div class="board__col"><span class="board__label">Done</span><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features" data-label="Features" aria-labelledby="features-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">Everything a small team needs. Nothing it doesn’t.</h2>
+        </header>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <h3>One shared plan</h3>
+            <p>Every project, task and deadline in a single weekly view, so nobody has to ask “where are we on this?”</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14l1.5-2Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+            <h3>Gentle nudges</h3>
+            <p>Tidewater notices work that has stalled and quietly flags it before it becomes a fire drill.</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 8h14"/><path d="M5 8l-2.5 5.5a2.5 2.5 0 0 0 5 0L5 8ZM19 8l-2.5 5.5a2.5 2.5 0 0 0 5 0L19 8Z"/></svg>
+            <h3>Workload at a glance</h3>
+            <p>See who’s overloaded and who has room, then rebalance by dragging a task from one person to another.</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+            <h3>Works with your tools</h3>
+            <p>Connects to Slack, Google Calendar, GitHub and 40+ other apps. Two-way sync, no copy-pasting.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section how" id="how" data-label="How it works" aria-labelledby="how-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Up and running before your coffee cools.</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <h3>Import what you have</h3>
+            <p>Pull in tasks from spreadsheets, Trello, Asana or plain lists. Tidewater sorts them by week and owner.</p>
+          </li>
+          <li>
+            <h3>Plan on Monday</h3>
+            <p>A 15-minute guided check-in sets the week’s priorities. Everyone sees the same plan.</p>
+          </li>
+          <li>
+            <h3>Work the rest of the week</h3>
+            <p>Updates happen where you already work. Friday’s summary writes itself.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing" data-label="Pricing" aria-labelledby="pricing-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple pricing that grows with you.</h2>
+          <p class="section__intro">Every plan includes unlimited projects. Pay monthly or save 20% yearly. Cancel any time.</p>
+        </header>
+        <ul class="plans" role="list">
+          <li class="plan">
+            <h3 class="plan__name">Starter</h3>
+            <p class="plan__price"><span class="price">$0</span> <span class="per">free for up to 3 people</span></p>
+            <ul class="plan__list">
+              <li>Weekly plan and task board</li><li>3 integrations</li><li>30 days of history</li>
+            </ul>
+            <a class="button button--ghost" href="#">Start free</a>
+          </li>
+          <li class="plan plan--featured">
+            <p class="plan__badge">Most popular</p>
+            <h3 class="plan__name">Team</h3>
+            <p class="plan__price"><span class="price">$12</span> <span class="per">per person / month</span></p>
+            <ul class="plan__list">
+              <li>Everything in Starter</li><li>Workload view and nudges</li><li>Unlimited integrations</li><li>Unlimited history</li>
+            </ul>
+            <a class="button" href="#">Try Team free for 14 days</a>
+          </li>
+          <li class="plan">
+            <h3 class="plan__name">Business</h3>
+            <p class="plan__price"><span class="price">$24</span> <span class="per">per person / month</span></p>
+            <ul class="plan__list">
+              <li>Everything in Team</li><li>SSO and audit log</li><li>Priority support</li><li>Dedicated onboarding</li>
+            </ul>
+            <a class="button button--ghost" href="#">Talk to us</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section stories" id="stories" data-label="Stories" aria-labelledby="stories-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow">Customer stories</p>
+          <h2 id="stories-title">Teams that stopped drowning in status updates.</h2>
+        </header>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote><p>We cut our Monday meeting from an hour to fifteen minutes. Nobody misses the old one.</p></blockquote>
+            <figcaption>Priya N., Operations lead at a 12-person design studio</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>The workload view showed us we’d been piling everything on two people. That alone paid for it.</p></blockquote>
+            <figcaption>Marcus O., Founder of a 25-person agency</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" data-label="FAQ" aria-labelledby="faq-title">
+      <div class="inner">
+        <header class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions, answered.</h2>
+        </header>
+        <div class="faq__list">
+          <details><summary>Is there really a free plan?</summary><p>Yes. Starter is free forever for up to 3 people. No credit card needed.</p></details>
+          <details><summary>Can I switch plans later?</summary><p>Any time. Upgrades take effect immediately and we prorate the difference. Downgrades apply at your next billing date.</p></details>
+          <details><summary>Do you offer discounts for nonprofits?</summary><p>Registered nonprofits and schools get 50% off Team and Business. Just ask.</p></details>
+          <details><summary>Where is my data stored?</summary><p>In the EU or US, your choice, encrypted at rest and in transit.</p></details>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <p>Tidewater is a fictional product for this adaptive design prototype.</p>
+      </footer>
+    </section>
+
+  </main>
+
+
+  <!-- Horizontal pager: left end = top of the page, right end = the last section. -->
+  <div class="pager" role="group" aria-label="Sections">
+    <button type="button" class="pager__arrow" id="prev" aria-label="Previous section">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="pager__track">
+      <input type="range" id="pager" min="0" max="500" step="1" value="0" aria-label="Section" aria-valuetext="Home">
+      <ol class="pager__stops" id="stops"></ol>
+    </div>
+    <button type="button" class="pager__arrow" id="next" aria-label="Next section">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Lets anyone preview the prefers-reduced-motion version. -->
+  <label class="motion-toggle">
+    <input type="checkbox" id="reduce-motion">
+    <span>Simulate reduced motion</span>
+  </label>
+</body>
+</html>

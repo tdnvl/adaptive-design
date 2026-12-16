@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Reading preferences (carried over from v1, adapted to v2/v3 variables).
+   Stack freely: data-reading="dyslexia large".
+   ========================================================================== */
+
+/* Dyslexia-friendly: Lexend, wider letter and word spacing, taller lines,
+   shorter measure, no italics or all-caps, cream background, off-black text. */
+[data-reading~="dyslexia"] {
+  --font-body: "Lexend", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-display: "Lexend", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --leading: 1.8;
+  --tracking: 0.035em;
+  --word-spacing: 0.16em;
+  --measure: 60ch;
+  --bg: #faf6ea;
+  --surface: #fffdf6;
+  --ink-strong: #24262b;     /* 14.0:1 on cream */
+  --ink-soft-base: #464a52;  /*  8.0:1 */
+  --ink-dim: #656a73;        /*  5.0:1, still AA */
+}
+[data-reading~="dyslexia"] :is(h1, h2, h3) { font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+[data-reading~="dyslexia"] :is(em, i, cite) { font-style: normal; font-weight: 600; }
+[data-reading~="dyslexia"] .eyebrow { text-transform: none; letter-spacing: 0.02em; font-size: 0.95em; }
+[data-reading~="dyslexia"] p { margin-bottom: 1.25em; }
+
+/* Larger text */
+[data-reading~="large"] { --root-size: 125%; }
+
+/* Less motion */
+[data-reading~="calm"] { scroll-behavior: auto; }
+[data-reading~="calm"] *,
+[data-reading~="calm"] *::before,
+[data-reading~="calm"] *::after {
+  animation: none !important;
+  transition-duration: 0.01s !important;
+}
